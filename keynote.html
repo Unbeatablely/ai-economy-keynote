@@ -765,6 +765,9 @@ h2 b { font-weight:700; }
   <video id="vidFS" src="video-1.mp4" controls></video>
 </div>
 
+<!-- ── IP display ── -->
+<div id="ipDisplay" style="position:fixed;bottom:12px;left:16px;z-index:300;font-family:'Space Grotesk',monospace;font-size:.5em;color:#ccc;letter-spacing:1px;pointer-events:none;">🌐 ...</div>
+
 <!-- ── Nav ── -->
 <button class="fs-hint" onclick="toggleFS()">⛶ Fullscreen</button>
 <nav class="nav">
@@ -846,6 +849,12 @@ function closeVideoFS() {
 document.getElementById('closeFS').addEventListener('click', (e) => { e.stopPropagation(); closeVideoFS(); });
 videoFS.addEventListener('click', (e) => { if (e.target === videoFS) closeVideoFS(); });
 vidFS.addEventListener('ended', () => { closeVideoFS(); });
+
+// ── IP lookup ──
+fetch('https://api.ipify.org?format=json')
+  .then(r => r.json())
+  .then(d => { document.getElementById('ipDisplay').textContent = '🌐 ' + d.ip; })
+  .catch(() => { document.getElementById('ipDisplay').textContent = ''; });
 
 function toggleFS() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
