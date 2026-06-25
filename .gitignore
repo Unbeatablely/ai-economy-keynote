@@ -1,0 +1,5 @@
+style-compare*.html
+.trae/
+*.yml
+*.json
+*.log
